@@ -37,34 +37,26 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize item}{\color{burgundy}$\blacktriangleright$}
 \AddToHook{shipout/foreground}{%
+  \ifnum\value{page}=10\relax\else
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north west,inner sep=0pt]
       at ([xshift=.12cm,yshift=-.10cm]current page.north west)
       {\ifnum\value{page}=1\relax
-         \includegraphics[height=.82cm,decodearray={1 0 1 0 1 0}]{unipd-seal.png}%
+         \includegraphics[height=1.64cm]{unipd-seal.png}%
        \else
-         \ifnum\value{page}=10\relax
-           \includegraphics[height=.82cm,decodearray={1 0 1 0 1 0}]{unipd-seal.png}%
-         \else
-           \includegraphics[height=.76cm]{unipd_logo.png}%
-         \fi
+         \includegraphics[height=.76cm]{unipd_logo.png}%
        \fi};
     \ifnum\value{page}=1\relax
       \node[anchor=north east,inner sep=0pt]
-        at ([xshift=.61\paperwidth,yshift=-.10cm]current page.north west)
-        {\includegraphics[height=.68cm,decodearray={1 0 1 0 1 0}]{dei_logo.png}};
+        at ([xshift=-.12cm,yshift=-.10cm]current page.north east)
+        {\includegraphics[height=1.36cm]{dei_logo.png}};
     \else
-      \ifnum\value{page}=10\relax
-        \node[anchor=north east,inner sep=0pt]
-          at ([xshift=.61\paperwidth,yshift=-.10cm]current page.north west)
-          {\includegraphics[height=.68cm,decodearray={1 0 1 0 1 0}]{dei_logo.png}};
-      \else
-        \node[anchor=north east,inner sep=0pt]
-          at ([xshift=-.12cm,yshift=-.10cm]current page.north east)
-          {\includegraphics[height=.66cm]{dei_logo.png}};
-      \fi
+      \node[anchor=north east,inner sep=0pt]
+        at ([xshift=-.12cm,yshift=-.10cm]current page.north east)
+        {\includegraphics[height=.66cm]{dei_logo.png}};
     \fi
   \end{tikzpicture}%
+  \fi
 }
 \setbeamertemplate{frametitle}{%
   \vspace{.18cm}\hspace*{.30cm}\insertframetitle\par\vspace{-.1cm}%
@@ -120,38 +112,23 @@
 % 01 | 00:00–00:45 | 45 seconds
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
-  \fill[ink] (current page.south west) rectangle (current page.north east);
-  \fill[darkburgundy] (current page.south west) rectangle
-    ([xshift=.64\paperwidth]current page.north west);
-  \fill[burgundy,opacity=.28] ([xshift=.58\paperwidth]current page.south west)
-    rectangle ([xshift=.67\paperwidth]current page.north west);
-  \node[anchor=east,inner sep=0pt] (detector)
-    at ([xshift=-.42cm]current page.east)
-    {\includegraphics[height=.91\paperheight]{anomaly_detector.png}};
-  \draw[palerose,line width=.8pt]
-    ([xshift=-.10cm,yshift=.10cm]detector.north west) rectangle
-    ([xshift=.10cm,yshift=-.10cm]detector.south east);
-  \node[anchor=west,text width=.52\paperwidth]
-    at ([xshift=.72cm,yshift=1.25cm]current page.west)
-    {\color{white}\large\bfseries LM-IDNet: Adaptive IoT Network\\Anomaly Detection};
-  \node[anchor=north,align=center,text width=.38\paperwidth]
-    at ([xshift=.31\paperwidth,yshift=-.24cm]current page.north west)
-    {\color{palerose}\scriptsize Department of Information Engineering};
-  \node[anchor=west,text width=.50\paperwidth]
-    at ([xshift=.72cm,yshift=-1.15cm]current page.west)
-    {\color{white}\normalsize\bfseries Dirichlet--multinomial anomaly detection\\
-     \color{palerose}\small Languasco--Migliardi likelihood evaluation};
-  \node[anchor=south west,text width=.53\paperwidth]
-    at ([xshift=.72cm,yshift=.30cm]current page.south west)
-    {\color{palerose}\scriptsize Master's Degree in Computer Engineering\\[.08cm]
-     \color{white}\small\bfseries Fatemeh Mahvari\quad\textbullet\quad Student ID: 2141994\\
-     \color{palerose}\scriptsize Supervisor: Professor Mauro Migliardi\\
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \node[align=center,text width=.84\paperwidth]
+    at ([yshift=1.60cm]current page.center)
+    {\color{burgundy}\large\bfseries LM-IDNet: Adaptive IoT Network\\Anomaly Detection};
+  \node[anchor=north,align=center,text width=.60\paperwidth]
+    at ([yshift=-.45cm]current page.north)
+    {\color{ink}\scriptsize Department of Information Engineering};
+  \node[anchor=south,align=center,text width=.88\paperwidth]
+    at ([yshift=1.90cm]current page.south)
+    {\color{ink}\scriptsize Master's Degree in Computer Engineering\\[.08cm]
+     \color{burgundy}\small\bfseries Fatemeh Mahvari\quad\textbullet\quad Student ID: 2141994\\
+     \color{ink}\scriptsize Supervisor: Professor Mauro Migliardi\\
      Co-supervisor: Professor Alessandro Languasco\\
-     Scientific support: Professor Sherenaz Al-Haj Baddar\\
-     Academic Year 2025/2026\quad\textbullet\quad 2 December 2026};
-  \node[anchor=south east,fill=ink,inner sep=2pt]
-    at ([xshift=-.06cm,yshift=.06cm]detector.south east)
-    {\color{palerose}\fontsize{6}{7}\selectfont REFERENCE IMAGE / PRYPIAT DETECTOR};
+     Scientific support: Professor Sherenaz Al-Haj Baddar};
+  \node[anchor=south,align=center,text width=.88\paperwidth]
+    at ([yshift=.40cm]current page.south)
+    {\color{ink}\scriptsize\bfseries Academic Year 2025/2026\quad\textbullet\quad 2 December 2026};
 \end{tikzpicture}
 \end{frame}
 
@@ -240,8 +217,8 @@
   \node[font=\small,align=center,text=charcoal] at (3.35,-3.15)
     {Earlier complete captures\quad$\longrightarrow$\quad Later complete captures};
 \end{tikzpicture}
-\takeaway{ICNC 2025 ALM baseline: $\psi<0.05$; Chromecast passes, Samsung does not.}
-\evidence{Reference: Al-Haj Baddar, Languasco and Migliardi. Values: $0.0356$ / $0.0575$; both show extra-multinomial variation. Labels are used only for metrics.}
+\takeaway{The ICNC 2025 ALM reference uses the empirical convention $\psi<0.05$.}
+\evidence{Chromecast $\psi=0.0356$; Samsung $\psi=0.0575$. Both show extra-multinomial variation in Pearson diagnostics. Ground-truth attack labels enter only offline metrics.}
 \end{frame}
 
 % 05 | 04:00–05:25 | 85 seconds
@@ -273,10 +250,10 @@
 \end{columns}
 \vspace{-.08cm}
 \fontsize{7.4}{8.2}\selectfont
-\textbf{Live score:} LM 12.04 $\mu$s vs SciPy 13.39 $\mu$s (10.1\% faster).\quad
+\textbf{DM window score:} LM 12.04 $\mu$s vs SciPy 13.39 $\mu$s (10.1\% less time).\quad
 \textbf{Fit/refit:} LM 193 ms vs SciPy 181 ms (LM 6.4\% slower).
 \takeaway{Both agree on current data; LM has lower error in the high-concentration stress regime.}
-\evidence{100-digit reference probe. Runtime is workload-specific; ten-minute collection dominates alert delay.}
+\evidence{Recorded D-Link backend timings accompany the 100-digit reference probe. Ten-minute collection dominates alert delay.}
 \end{frame}
 % 06 | 05:25–07:10 | 105 seconds
 \begin{frame}{Final detection results by device}
@@ -347,7 +324,7 @@
 \end{tabular}
 \end{columns}
 \takeaway{The ten-minute collection interval is part of the detection delay.}
-\evidence{Static mode, final official intervals; C = Chromecast, S = Samsung. Statistics are among detected attacks; SD is population standard deviation. Alerts occur at window close.}
+\evidence{Static mode, final official intervals; C = Chromecast, S = Samsung. Statistics are among detected attacks; SD is population standard deviation. Delays use alert-window close.}
 \end{frame}
 
 \section{Summary and limits}
@@ -360,25 +337,25 @@
     {\textbf{Validated window}\\JSONL or batch input};
   \node[flowbox,text width=2.35cm,font=\small,right=of input] (score)
     {\textbf{Score first}\\DM + total + ARP};
-  \node[lightbox,text width=2.15cm,font=\small,right=of score] (event)
-    {\textbf{Emit event}\\Decision + margins};
-  \node[flowbox,text width=2.25cm,font=\small,right=of event] (buffer)
+  \node[flowbox,text width=2.25cm,font=\small,right=of score] (buffer)
     {\textbf{Safe buffer}\\Bounded evidence};
   \node[lightbox,text width=2.5cm,font=\small,right=of buffer] (state)
     {\textbf{Guarded candidate}\\Atomic state / rollback};
+  \node[lightbox,text width=2.15cm,font=\small,right=of state] (event)
+    {\textbf{Emit event}\\Current decision\\+ margins};
   \draw[flowarrow] (input) -- (score);
-  \draw[flowarrow] (score) -- (event);
-  \draw[flowarrow] (event) -- (buffer);
+  \draw[flowarrow] (score) -- (buffer);
   \draw[flowarrow] (buffer) -- (state);
+  \draw[flowarrow] (state) -- (event);
 \end{tikzpicture}
-\vspace{-.04cm}
+\vspace{.25cm}
 \begin{columns}[c,onlytextwidth]
 \column{.62\textwidth}
 \begin{tikzpicture}
 \begin{axis}[discussion,width=9.0cm,height=2.7cm,
   xmin=0,xmax=20,ymin=0,ymax=100,ytick={0,25,50,75,100},
   xtick={0,5,10,15,20},xlabel={Input windows (thousands)},
-  ylabel={Sampled process memory (MiB)}]
+  ylabel={Process memory (MiB)}]
   \addplot[color=burgundy,mark=*,mark size=2pt] coordinates {\EdgeMemory};
   \node[anchor=south east,font=\normalsize\bfseries,text=burgundy]
     at (axis cs:19.8,73) {$\sim$69 MiB};
@@ -394,7 +371,7 @@
 \end{columns}
 \vspace{-.18cm}
 \takeaway{One detector serves batch and streaming; updates affect only later windows.}
-\evidence{Accelerated synthetic replay; x86\_64 Docker, 1 CPU / 512 MiB. No candidate update was promoted.}
+\evidence{Earlier raw-DM synthetic replay. x86\_64 Docker, 1 CPU / 512 MiB. No candidate update was promoted.}
 \end{frame}
 
 % 09 | 09:30–10:25 | 55 seconds
@@ -407,7 +384,7 @@
   \item Four counts support three inspectable alert signals.
   \item 8/9 attack intervals were alerted; 7 by attack end.
   \item LM reduces absolute error in the high-concentration stress regime.
-  \item Streaming remained near 69 MiB with guarded persistent state.
+  \item Earlier raw-DM streaming stayed near 69 MiB.
 \end{itemize}
 \end{block}
 \column{.48\textwidth}
@@ -429,14 +406,19 @@
 \begin{frame}[plain,label=thanks]
 \begin{tikzpicture}[remember picture,overlay]
   \fill[darkburgundy] (current page.south west) rectangle (current page.north east);
-  \fill[ink] ([xshift=.76\paperwidth]current page.south west) rectangle (current page.north east);
-  \node[anchor=west] at ([xshift=1cm,yshift=.9cm]current page.west)
+  \node[anchor=east,inner sep=0pt,outer sep=0pt] (detector)
+    at (current page.east)
+    {\includegraphics[height=\paperheight,keepaspectratio]{prypiat_detector.png}};
+  \node[anchor=west] at ([xshift=1cm,yshift=1.70cm]current page.west)
     {\color{white}\fontsize{34}{38}\selectfont\bfseries Thank you};
-  \node[anchor=west,text width=10cm] at ([xshift=1cm,yshift=-.3cm]current page.west)
+  \node[anchor=west,text width=10cm] at ([xshift=1cm,yshift=.40cm]current page.west)
     {\color{palerose}\Large Questions and discussion};
-  \node[anchor=south west,text width=12cm] at ([xshift=1cm,yshift=.7cm]current page.south west)
-    {\color{white}\normalsize LM-IDNet\quad\textbullet\quad Fatemeh Mahvari\\[.18cm]
-     \color{palerose}\small Reference slides follow: model, profiles, native method, counts, guards, window study, sources.};
+  \node[anchor=east,text width=4.6cm,align=right,inner sep=0pt]
+    at ([xshift=-.35cm]detector.west)
+    {\color{white}\fontsize{7}{9}\selectfont A Ukrainian-made Prypiat dosimeter--radiometer, a reminder of the Chornobyl disaster.
+     For me, this is what the word ``detector'' brings to mind.};
+  \node[anchor=south west,text width=10cm] at ([xshift=1cm,yshift=.7cm]current page.south west)
+    {\color{palerose}\small Reference slides follow: model, profiles, native method, counts, guards, window study, sources.};
 \end{tikzpicture}
 \end{frame}
 
@@ -632,7 +614,7 @@ Learn from a trusted benign period; flag unusual later behaviour.
 
 \begin{frame}[label=reference-incident-timing]{R8 / Final evaluation: attack duration and first alert}
 \centering
-\scriptsize
+\small
 \begin{tabular}{@{}clcccc@{}}
 \textbf{ID} & \textbf{Attack interval (UTC, 2018)} & \textbf{Duration} &
 \textbf{First alert (UTC)} & \textbf{Delay} & \textbf{By end} \\
