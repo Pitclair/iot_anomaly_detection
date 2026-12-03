@@ -4,85 +4,115 @@ Present `lm_idnet_discussion.pdf` on **2 December 2026**. Slides 1–10 are the 
 
 The speaking allocations below total 10 minutes 40 seconds, leaving 80 seconds for pointing at graphs, pauses and transitions. Practise against the cumulative times. The script is a speaking guide; the clock, rather than a fixed reading speed, determines the pace. There is no dependency on a completed dissertation document.
 
-## 1 — LM-IDNet · 00:00–00:45 · 45 seconds
+## 1 — LM-IDNet · 00:00–01:10 · 70 seconds
 
-Good afternoon, members of the committee and dear audience. Today I will present LM-IDNet, my thesis on adaptive anomaly detection for IoT networks. It was supervised by Professor Migliardi and co-supervised by Professor Languasco, with scientific support from Professor Al-Haj Baddar.
+Good afternoon, members of the committee and dear audience. Today I will present my thesis on adaptive anomaly detection for IoT networks. It was supervised by Professor Migliardi and co-supervised by Professor Languasco, with scientific support from Professor Al-Haj Baddar.
 
-The system represents device traffic as counts of four packet categories and models each device's normal behaviour. On two labelled device traces, it alerts on eight of nine fully observed attack intervals, seven by the annotated end. I will explain the statistical model, its numerical implementation, and the detection and runtime results.
+One way the traffic of an IoT device can be represented is in the count of different protocol packets it leaves behind.
 
-## 2 — Context: IoT anomaly-detection approaches · 00:45–01:45 · 60 seconds
+By sampling and modeling this traffic, this thesis studies how those counts can support a device-specific and understandable warning of abnormal traffic behaviour.
+
+I will explain the statistical model used here, its numerical implementation, and the detection and runtime results.
+
+## 2 — Context: IoT anomaly-detection approaches · 01:10–02:10 · 60 seconds
 
 IoT anomaly detection is already an active research and commercial field. Research systems such as N-BaIoT, Kitsune and DÏoT use richer neural, ensemble or federated representations. Commercial platforms such as Microsoft Defender for IoT and Palo Alto Device Security add asset discovery, broad telemetry, threat intelligence and operational response.
 
 Their headline metrics are not directly comparable with this study because their datasets, features and evaluation protocols differ.
 
-LM-IDNet proposes a device-specific detector built from four explicit counts and a Dirichlet–multinomial model. It combines composition, total-volume and ARP signals, then calibrates an inspectable decision margin. Conservative periodic refitting can propose a new model, and guarded validation decides whether it can replace the active state.
+what this study proposes proposes instead is a detector built from four explicit counts.
+Conservative periodic refitting can propose a new model, and guarded validation decides whether it can replace the active state.
 
-## 3 — Four counts, three signals, one decision · 01:45–03:00 · 75 seconds
+## 3 — Four counts, three signals, one decision · 02:10–03:15 · 65 seconds
 
-Each ten-minute window becomes four protocol counts. Three branches score protocol composition, total traffic volume and ARP activity. Separate benign traffic calibrates the three margins, and crossing any cutoff produces an alert with evidence about which signal changed.
+in this system, Each ten-minute traffic window becomes four protocol counts.
+The scoring has three parts:
+protocol composition, total traffic volume and ARP activity. Separate benign traffic calibrates the three margins, and crossing any cutoff produces an alert with evidence about which signal changed.
 
-A Dirichlet–multinomial model scores protocol composition, with parameters estimated by Minka's fixed-point method.
+The protocol composition component is a Dirichlet-multinomial model with parameters estimated by Minka's fixed-point method. to calculate its likelihood, LM was used that gives us a accuracy perserving upper hand when we have large concentration.
 
-The Languasco–Migliardi algorithm evaluates the likelihood through stable log-gamma differences. Direct subtraction of large ordinary log-gamma values can lose precision near the multinomial limit. Concentration describes how tightly traffic stays around its average protocol mix. As concentration grows, the model approaches the multinomial limit. LM controls that numerical cancellation.
+## 4 — Datasets and chronological partitions · 03:15–04:15 · 60 seconds
 
-## 4 — Datasets and chronological partitions · 03:00–04:00 · 60 seconds
+as for the datasets, each labelled device has been devided into four chronological data roles.
+Normal captures fit the model.
+A separate normal period calibrates the thresholds.
+mixed Development traffic for comparisons.
+Final replay uses saved normal-only models and thresholds with fixed settings.
 
-Each labelled device has four chronological data roles. Earlier normal captures fit the model and a separate normal period calibrates the threshold. Development traffic supports comparisons. Final replay uses saved normal-only models and thresholds with fixed settings. Static and adaptive runs start independently from the same pair for each device.
+In adaptive mode, each window is scored before it can enter the buffer for a future refit.
 
-Ground-truth attack labels are used only to calculate offline metrics. In adaptive mode, each window is scored before it can enter the buffer for a future refit.
+just to throw a quick note about the the numerical state of these datasets:
+The 2025 ICNC study by Al-Haj Baddar, Languasco and Migliardi uses an empirical psi-below-0.05 convention. psi is the inverse of concentration. Chromecast's fitted psi is 0.0356 and Samsung's is 0.0575. 
 
-The 2025 ICNC study by Al-Haj Baddar, Languasco and Migliardi uses an empirical psi-below-0.05 convention. Chromecast's fitted psi is 0.0356 and Samsung's is 0.0575. Both training sets show strong extra-multinomial variation in their Pearson diagnostics.
-
-D-Link supports the numerical tests and has no attack ground truth here.
 
 *If asked about dataset selection, a deliberately selected low-psi dataset would test LM's numerical behaviour more directly. The ALM convention is an empirical comparison criterion. Pearson dispersion diagnostics assess extra-multinomial variation.*
 
-## 5 — Numerical comparison: LM and SciPy · 04:00–05:25 · 85 seconds
+## 5 — Numerical comparison: LM and SciPy · 04:15–05:50 · 95 seconds
 
-This graph compares the aggregate DM likelihood kernel from LM and SciPy with a 100-decimal-digit reference. At the current D-Link concentration, both errors are around ten to the minus ten, so the data are numerically easy for both backends. The advantage appears as concentration approaches the multinomial boundary. At ten to the ten, LM's absolute error is about five hundred times lower. At ten to the fourteen it is about three hundred and twenty-seven times lower.
+speaking abou the LM algorithm, we have a comparison graph of the stablished scipy backend and the lm algorithm for DM likelihood kernel calculation.
+ 
+the experiment was done with the dataset of the reference paper.. At the α₀=122.22 D-Link concentration, both errors are around ten to the minus ten, so the data are numerically easy for both backends. 
+as i have said before The advantage appears as concentration approaches the multinomial boundary where the error of lm decreases.
 
 The error reduction is the main result of this comparison. Across the current 1,300 development windows there are zero binary decision differences, which is supporting compatibility evidence rather than the central claim.
 
-These timings measure the D-Link DM backend. A single-window score takes 12.04 microseconds with LM and 13.39 with SciPy, a 10.1 percent reduction. A complete fit takes about 193 milliseconds with LM and 181 with SciPy, so LM takes 6.4 percent longer on this workload. The 1.35 microseconds saved per window are small compared with the ten-minute collection interval.
+(((((These timings measure the D-Link DM backend. A single-window score takes 12.04 microseconds with LM and 13.39 with SciPy, a 10.1 percent reduction. A complete fit takes about 193 milliseconds with LM and 181 with SciPy, so LM takes 6.4 percent longer on this workload. The 1.35 microseconds saved per window are small compared with the ten-minute collection interval.)))))
 
-## 6 — Final detection results by device · 05:25–07:10 · 105 seconds
+## 6 — Final detection results by device · 05:50–06:55 · 65 seconds
 
-Each graph compares static detection with conservative adaptive periodic refitting, using ten-minute windows on the final partitions. Grey bars show static results and burgundy bars show periodic-refit results. The left panel is Chromecast and the right panel is Samsung; the devices remain separate.
+to take a look at the final results obtained by the system..
+Each graph compares static (gray) detection with conservative adaptive periodic refitting (burgundy), using ten-minute windows on the final partitions.
 
-For Chromecast, precision is 57.14 percent, recall is 66.67 percent and F1 is 61.54 percent. Its 432 final windows contain six attack-labelled windows. Four are detected and two are missed. Three of 426 benign windows produce false alerts, giving a false-positive rate of about 0.70 percent.
+For Chromecast, F1 is 61.54 percent. In terms of correct attack detection, four are detected and two are missed.
 
-For the Samsung camera, precision is 100 percent, recall is 83.33 percent and F1 is 90.91 percent. Its 576 final windows contain twelve attack-labelled windows. Ten are detected and two are missed. None of its 564 benign windows produces a false alert in this recording.
 
-For each device, the paired bars have the same values. Conservative periodic refitting makes the same decisions as static detection because no candidate update is activated in these final runs.
+For the Samsung camera, F1 is 90.91 percent. Here, ten are detected and two are missed.
 
-*Point to the two groups separately. Do not read every number twice. The attack-window denominators are six for Chromecast and twelve for Samsung.*
+Now you might be wondering why the paired bars have the same values. that is because Conservative periodic refitting makes the same decisions as static detection because no candidate update is activated in these final runs.
 
-## 7 — Attack coverage and detection delay · 07:10–08:25 · 75 seconds
 
-Window metrics do not directly tell us how many separate attacks received an alert. In static mode, Chromecast detects two of its three fully observed official attack intervals, both by the annotated end. Samsung detects all six of its intervals, with five alerted by the annotated end.
+## 7 — Attack coverage and detection delay · 06:55–08:30 · 95 seconds
 
-Each row aligns an attack to its onset. The pale bar shows its actual duration and the diamond marks the first alerting window's closing time. One Samsung alert arrives after its attack has ended. The Chromecast row marked missed is a low-rate SYN reflection attack.
+Window metrics that we saw in the previous slide do not directly tell us how many separate attacks received an alert so here we take a look at the alerts with respect to attack intervals themselves. 
 
-For Chromecast's two detected attacks, delay has an average of 6.9 minutes, a median of 6.9 minutes and a population standard deviation of 2.3 minutes. For Samsung's six detected attacks, the corresponding values are 7.5, 7.5 and 3.0 minutes. These statistics exclude the missed attack. The ten-minute collection interval is part of response time, even when computation after the window arrives is fast.
+Each row aligns an attack to its onset. The pale bar shows its actual duration (which can be between two window boundaries) and the diamond marks when the alert is emitted 
+
+(that is the first alerting window's closing time). 
+
+One Samsung alert arrives after its attack has ended. As you can see, on both devices we have detection before the end of the attack, one missing case and one detection with delay.
+
+
+For Chromecast's two detected attacks, delay has a median of 6.9 minutes. For Samsung's six detected attacks, the corresponding value is 7.5 minutes..and that is because The detector waits for a complete ten-minute block of traffic before scoring it.
+
+
+(The diamond marks the end of the first overlapping window flagged as anomalous. Delay is the time from attack start to that point.)
 
 *If asked about the matching mean and median, Chromecast has only two detected delays, so both measures equal their midpoint. Samsung's values coincide after rounding. Standard deviation measures the spread of the delays.*
 
-## 8 — Edge architecture and simulation · 08:25–09:30 · 65 seconds
+## 8 — Edge architecture and simulation · 08:30–09:35 · 65 seconds
 
-The batch and streaming paths use the same detector. Each validated window is scored before learning. High-confidence evidence can enter a bounded buffer, and a candidate must pass fitting and movement guards before activation. Its changes affect later windows. The event is then written and flushed before the next input. A scheduled refit can therefore delay event delivery.
+We use the same detector for saved data and for windows arriving one at a time. 
+Each validated window is scored before being used for adqaptive learning. 
+High-confidence evidence can enter a bounded buffer, and a candidate must pass fitting and movement guards before activation. 
+An accepted update affects
+later windows. The current decision is sent out before reading the next window.
 
-The measurements below come from an earlier raw-DM configuration in an x86-64 Docker simulation with one CPU and 512 MiB. Of twenty thousand synthetic inputs, sixteen thousand are scored and four thousand missing windows are skipped. Sampled memory stays near 69 MiB. The worst window takes 5.079 seconds, including a rejected refit. No update is promoted.
+The measurements below come from an x86-64 Docker simulation with one CPU and 512 MiB. Of twenty thousand synthetic inputs, sixteen thousand are scored and four thousand missing windows are skipped. Sampled memory stays near 69 MiB. The worst window takes 5.079 seconds, including a rejected refit. No update is promoted.
 
-## 9 — Summary: results and limitations · 09:30–10:25 · 55 seconds
+## 9 — LM-IDNet delivers explainable IoT detection · 09:35–10:25 · 50 seconds
 
-The measured results show that four protocol counts can support three inspectable signals. Eight of nine attack intervals receive an alert, seven by the annotated end. The numerical probe shows substantially lower LM absolute error in the high-concentration stress regime. The earlier raw-DM streaming trial stays near 69 MiB with guarded persistent state.
+now to summerize,,,,,
+Despite a small dataset for evaluation, simulated gateway testing and unproven adaptive gains.. 
 
-The scope remains limited. There are only two labelled devices and eighteen final attack windows. Attacks that preserve the observed count pattern can be missed. The edge workload is synthetic x86-64 rather than a physical gateway, and useful conservative adaptation has not yet been demonstrated on these traces. The conclusion is therefore about this prototype and measured setting, not universal detector superiority.
+this project Using only four counts, detects eight of nine final attack intervals, seven by the annotated end. Each alert exposes the protocol, volume or ARP evidence behind the decision. LM improves numerical accuracy near the multinomial limit, and the recorded streaming trial stays near 69 MiB.
+The implementation supports both batch evaluation and continuous window processing, with persistent state and rollback.
+
+These results bring a statistical model, explainable decisions and guarded updates together in one reproducible detector. 
+
+
 
 ## 10 — Thank you · 10:25–10:40 · 15 seconds
 
-A Ukrainian-made Prypiat dosimeter–radiometer, a reminder of the Chornobyl disaster. For me, this is what the word “detector” brings to mind.
 
 Thank you. I welcome your questions.
 

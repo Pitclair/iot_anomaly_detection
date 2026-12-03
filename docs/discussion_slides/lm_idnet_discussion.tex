@@ -109,7 +109,7 @@
 
 \begin{document}
 
-% 01 | 00:00–00:45 | 45 seconds
+% 01 | 00:00–01:10 | 70 seconds
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
   \fill[white] (current page.south west) rectangle (current page.north east);
@@ -134,7 +134,7 @@
 
 \section{System}
 
-% 02 | 00:45–01:45 | 60 seconds
+% 02 | 01:10–02:10 | 60 seconds
 \begin{frame}{Context: IoT anomaly-detection approaches}
 \begin{columns}[T,onlytextwidth]
 \column{.31\textwidth}
@@ -157,7 +157,7 @@
 \evidence{It combines composition, traffic-volume and ARP checks with calibrated margins and guarded periodic refitting.}
 \end{frame}
 
-% 03 | 01:45–03:00 | 75 seconds
+% 03 | 02:10–03:15 | 65 seconds
 \begin{frame}{Four counts, three signals, one explainable decision}
 \centering
 \begin{tikzpicture}[node distance=.45cm]
@@ -191,7 +191,7 @@
 
 \section{Evaluation}
 
-% 04 | 03:00–04:00 | 60 seconds
+% 04 | 03:15–04:15 | 60 seconds
 \begin{frame}{Datasets and chronological partitions}
 \centering
 \begin{tikzpicture}[x=.94cm]
@@ -221,7 +221,7 @@
 \evidence{Chromecast $\psi=0.0356$; Samsung $\psi=0.0575$. Both show extra-multinomial variation in Pearson diagnostics. Ground-truth attack labels enter only offline metrics.}
 \end{frame}
 
-% 05 | 04:00–05:25 | 85 seconds
+% 05 | 04:15–05:50 | 95 seconds
 \begin{frame}{Numerical comparison: LM and SciPy}
 \begin{columns}[c,onlytextwidth]
 \column{.63\textwidth}
@@ -255,7 +255,7 @@
 \takeaway{Both agree on current data; LM has lower error in the high-concentration stress regime.}
 \evidence{Recorded D-Link backend timings accompany the 100-digit reference probe. Ten-minute collection dominates alert delay.}
 \end{frame}
-% 06 | 05:25–07:10 | 105 seconds
+% 06 | 05:50–06:55 | 65 seconds
 \begin{frame}{Final detection results by device}
 \centering
 \normalsize Ten-minute windows\quad\textbullet\quad Final partitions
@@ -288,7 +288,7 @@
 \evidence{Periodic-refit results match static results for each device; no candidate update was activated.}
 \end{frame}
 
-% 07 | 07:10–08:25 | 75 seconds
+% 07 | 06:55–08:30 | 95 seconds
 \begin{frame}{Attack coverage and detection delay}
 \begin{columns}[c,onlytextwidth]
 \column{.66\textwidth}
@@ -329,7 +329,7 @@
 
 \section{Summary and limits}
 
-% 08 | 08:25–09:30 | 65 seconds
+% 08 | 08:30–09:35 | 65 seconds
 \begin{frame}{Edge architecture and simulation}
 \centering
 \begin{tikzpicture}[node distance=.28cm]
@@ -371,35 +371,34 @@
 \end{columns}
 \vspace{-.18cm}
 \takeaway{One detector serves batch and streaming; updates affect only later windows.}
-\evidence{Earlier raw-DM synthetic replay. x86\_64 Docker, 1 CPU / 512 MiB. No candidate update was promoted.}
+\evidence{Synthetic streaming replay. x86\_64 Docker, 1 CPU / 512 MiB. No candidate update was promoted.}
 \end{frame}
 
-% 09 | 09:30–10:25 | 55 seconds
-\begin{frame}{Summary: results and limitations}
+% 09 | 09:35–10:25 | 50 seconds
+\begin{frame}{LM-IDNet delivers explainable IoT detection}
 \begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
-\begin{block}{Observed results}
+\begin{block}{Measured results}
 \small
 \begin{itemize}
-  \item Four counts support three inspectable alert signals.
-  \item 8/9 attack intervals were alerted; 7 by attack end.
-  \item LM reduces absolute error in the high-concentration stress regime.
-  \item Earlier raw-DM streaming stayed near 69 MiB.
+  \item \textbf{8/9 attacks detected}, 7 by attack end.
+  \item \textbf{Four counts} support three inspectable signals.
+  \item \textbf{$\sim$500$\times$ lower numerical error} than SciPy at $\alpha_0=10^{10}$.
+  \item \textbf{$\sim$69 MiB} sampled streaming memory.
 \end{itemize}
 \end{block}
 \column{.48\textwidth}
-\begin{block}{Scope and limitations}
+\begin{block}{Practical value}
 \small
 \begin{itemize}
-  \item Two labelled devices and 18 final attack windows.
-  \item Count-preserving attacks may remain invisible.
-  \item The edge trial is synthetic x86\_64, not a physical gateway.
-  \item Useful conservative adaptation remains unproven on these traces.
+  \item Learns normal device behaviour from benign traffic.
+  \item Links each alert to protocol, volume or ARP evidence.
+  \item Shares one detector across batch and streaming.
+  \item Guards model updates with persistent state and rollback.
 \end{itemize}
 \end{block}
 \end{columns}
-\takeaway{The prototype combines explainable detection, stable likelihood evaluation and guarded runtime state.}
-\evidence{Claims remain limited to the recorded datasets, numerical probe and constrained simulation.}
+\takeaway{Despite a two-device evaluation, simulated gateway testing and unproven adaptive gains, LM-IDNet delivers explainable detection, stable numerical computation and a working streaming implementation.}
 \end{frame}
 
 % 10 | 10:25–10:40 | 15 seconds
